@@ -1,0 +1,11 @@
+# Bambuddy-koppeling
+
+🇬🇧 English: [Bambuddy integration](Bambuddy) · [Terug naar Home](NL-Home)
+
+Heb je [Bambuddy](https://github.com/maziggy/bambuddy) (zelf gehoste printbeheer voor Bambu Lab-printers)? Dan kun je het op twee manieren koppelen. Het is optioneel en staat uit zolang het adres of de sleutel leeg is.
+1. Maak in Bambuddy onder **Instellingen → API Keys** een sleutel (je ziet hem maar één keer).
+2. Vul in Modelarr onder **Instellingen → Algemeen → Bambuddy** het adres (bijv. `http://192.168.1.20:8000`) en de sleutel in. Klik op **Opslaan** en dan op **Verbinding testen**.
+- **Model versturen:** open een `.3mf`-, `.gcode`- of `.stl`-model en klik op **↗ Naar Bambuddy…**. Kies **In bibliotheek zetten** of kies een printer en **In wachtrij zetten**. Er wordt nooit iets gestart: starten doe je zelf in Bambuddy. Alleen beheerders zien deze knop. **De wachtrij van Bambuddy neemt alleen geslicede bestanden aan** (`.gcode` of een 3MF met G-code erin, dus uit je slicer geëxporteerd als "gesliced"). Een STL of een niet-geslicede 3MF kun je wel in de bibliotheek zetten, maar niet in de wachtrij; Modelarr meldt dat vooraf.
+- **Printgeschiedenis:** elke 30 minuten (of met **Nu synchroniseren**) wordt het printlogboek van Bambuddy overgenomen in het printlogboek van Modelarr. Een regel wordt gekoppeld aan het model met dezelfde naam, alleen als dat eenduidig is (bij twee modellen met dezelfde naam wordt de `.3mf` gekozen; blijven er dan nog meer over, dan wordt hij overgeslagen). Gelukt en mislukt komen binnen, met printer, gewicht, tijd en eventuele reden. Prints die nog bezig zijn of zijn afgebroken, en regels zonder bijpassend model, worden niet overgenomen; bij een volgende keer wordt het opnieuw geprobeerd. Een regel komt maar één keer binnen, ook als je hem in Modelarr later verwijdert.
+- **Verbruik en Spoolman:** Bambuddy houdt zelf het filamentverbruik bij. Haal je prints binnen via de synchronisatie, laat Modelarr dan **geen** verbruik meer van een spoel aftrekken, anders trek je het twee keer af.
+- **Sleutel:** de API-sleutel wordt in de database van Modelarr opgeslagen (net als de eigen API-sleutel) en nooit teruggestuurd naar de browser. Met **Sleutel wissen** zet je de koppeling uit.
