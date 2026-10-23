@@ -78,4 +78,3 @@ sensor:
 ```
 
 What is not listed here (roots, printers, users, settings) is possible too, but is meant for the app itself and may change from version to version. If you want to use it, look in `app.py` at the `@app.get` and `@app.post` lines.
-

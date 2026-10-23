@@ -1,6 +1,6 @@
 # Modelarr
 
-> This app was built with the help of [Claude](https://claude.ai) (Anthropic).
+> This app was built with the help of [Claude](https://claude.ai/) (Anthropic). Yes, I vibe-coded it.
 
 Modelarr manages your 3D models the way Sonarr and Radarr manage your movies and series.
 
